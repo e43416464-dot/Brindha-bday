@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#d8edff">
+  <meta name="description" content="A special birthday surprise for Brindha, filled with memories, music, and love.">
+  <title>Happy Birthday Brindha 💙</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Georgia, serif;
+      color: #234665;
+      background: linear-gradient(135deg, #f5fbff, #d8edff, #fff);
+      text-align: center;
+      overflow-x: hidden;
+    }
+    header { padding: 25px; font-size: 17px; letter-spacing: 3px; color: #245783; }
+    .hero {
+      min-height: 90vh; display: flex; flex-direction: column; justify-content: center;
+      align-items: center; padding: 20px;
+    }
+    .hero h1 { font-size: clamp(40px, 9vw, 75px); color: #245783; animation: glow 2s infinite alternate; }
+    .hero h1 span { display: block; color: #65a9dc; font-style: italic; }
+    .hero p { margin: 25px; font-size: 19px; line-height: 1.7; }
+    button {
+      padding: 13px 25px; border: 0; border-radius: 30px; background: #3985bd;
+      color: white; font-size: 15px; cursor: pointer; margin: 10px; transition: .3s;
+    }
+    button:hover { transform: scale(1.08); background: #245783; }
+    button:focus-visible, .gift:focus-visible, .cake:focus-visible { outline: 3px solid #102f50; outline-offset: 4px; }
+    section { padding: 65px 20px; }
+    h2 { font-size: 32px; color: #245783; margin-bottom: 25px; }
+    .card {
+      max-width: 750px; margin: auto; padding: 30px; border-radius: 25px;
+      background: rgba(255,255,255,.8); box-shadow: 0 8px 30px #6b9fc533; line-height: 1.9;
+    }
+    .gallery {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 18px; max-width: 900px; margin: auto;
+    }
+    .gallery img {
+      width: 100%; height: 230px; object-fit: cover; border-radius: 18px;
+      border: 4px solid white; box-shadow: 0 5px 20px #659ac555; transition: .4s;
+    }
+    .gallery img:hover { transform: scale(1.05); }
+    audio { width: 90%; max-width: 400px; }
+    .cake { font-size: 100px; animation: rotate 5s infinite linear; cursor: pointer; display: inline-block; }
+    .gift { font-size: 100px; cursor: pointer; transition: .5s; }
+    .gift:hover { transform: scale(1.2) rotate(10deg); }
+    #secret { display: none; margin-top: 20px; font-size: 20px; color: #3985bd; }
+    #timer { font-size: clamp(20px, 4vw, 25px); color: #245783; margin: 20px; }
+    .butterfly {
+      position: fixed; z-index: -1; font-size: 30px; animation: fly 9s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes rotate { 0% { transform: rotateY(0deg); } 100% { transform: rotateY(360deg); } }
+    @keyframes fly { 0% { transform: translateY(100vh) rotate(0deg); } 100% { transform: translateY(-110vh) rotate(360deg); } }
+    @keyframes glow { from { text-shadow: 0 0 5px #91c8ed; } to { text-shadow: 0 0 25px #3985bd; } }
+    #fireworks { display: block; background: #102f50; width: 100%; max-width: 700px; height: 250px; border-radius: 20px; margin: auto; }
+    footer { background: #245783; color: white; padding: 30px; line-height: 2; }
+    @media (max-width: 600px) {
+      section { padding: 50px 15px; }
+      h2 { font-size: 27px; }
+      .gallery img { height: 170px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>💙 A SPECIAL DAY FOR BRINDHA 💙</header>
+
+  <main>
+    <div class="hero">
+      <h1>Happy Birthday <span>Brindha!</span></h1>
+      <p>A beautiful day for a beautiful soul ✨</p>
+      <button type="button" onclick="document.getElementById('message').scrollIntoView({behavior:'smooth'})">Begin Your Surprise 💝</button>
+      <p>🦋 Happiness • Memories • Love 🦋</p>
+    </div>
+
+    <section id="message">
+      <div class="card">
+        <h2>💌 A Special Message</h2>
+        Dear Brindha,<br>
+        May your birthday be filled with happiness, beautiful memories and endless smiles.
+        May all your dreams come true. Keep shining and always stay happy! 💙
+      </div>
+    </section>
+
+    <section aria-labelledby="countdown-title">
+      <h2 id="countdown-title">⏳ Birthday Countdown</h2>
+      <div id="timer" role="timer" aria-live="polite">Loading...</div>
+    </section>
+
+    <section>
+      <h2>📸 Beautiful Memories</h2>
+      <div class="gallery">
+        <img src="IMG-20261207-WA0010.jpg" alt="A beautiful birthday memory">
+        <img src="IMG-20261207-WA0014.jpg" alt="A special moment to remember">
+        <img src="IMG_20261207_154755.jpg" alt="Another lovely memory">
+      </div>
+      <p style="margin-top:20px">Every picture holds a beautiful memory 💙</p>
+    </section>
+
+    <section>
+      <h2>🎁 A Special Surprise</h2>
+      <div class="gift" role="button" tabindex="0" aria-label="Open your birthday gift" onclick="openGift()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGift()}">🎁</div>
+      <br>
+      <button type="button" onclick="openGift()">Open Your Gift</button>
+      <div id="secret" aria-live="polite">
+        Dear Brindha,<br>
+        You deserve all the happiness in the world. May your life always be filled with peace,
+        success and beautiful moments. 💙<br>Happy Birthday! 🎂
+      </div>
+    </section>
+
+    <section>
+      <h2>🎂 Birthday Cake</h2>
+      <div class="cake" aria-hidden="true">🎂</div>
+      <p>Make a wish, Brindha! ✨</p>
+      <button type="button" onclick="cakeWish()">Make a Wish</button>
+      <p id="wish" aria-live="polite"></p>
+    </section>
+
+    <section>
+      <h2>🎵 Your Birthday Music</h2>
+      <audio controls loop preload="none">
+        <source src="the_mountain-happy-birthday-508020.mp3" type="audio/mpeg">
+        Your browser does not support audio.
+      </audio>
+      <p style="margin-top:15px">A little music for your special day 🎶</p>
+    </section>
+
+    <section>
+      <h2>🎆 Birthday Fireworks</h2>
+      <canvas id="fireworks" aria-label="Animated birthday fireworks"></canvas>
+      <br>
+      <button type="button" onclick="celebrate()">Celebrate Brindha! 🎉</button>
+    </section>
+  </main>
+
+  <footer>Made with 💙 especially for Brindha<br>Happy Birthday Once Again! 🎂</footer>
+
+  <script>
+    // Birthday countdown: 7 December 2026 (month numbers start at zero).
+    const birthday = new Date(2026, 11, 7, 0, 0, 0);
+
+    function updateTimer() {
+      const difference = birthday - new Date();
+      const timer = document.getElementById('timer');
+      if (difference <= 0) {
+        timer.textContent = '🎉 Happy Birthday Brindha! 💙';
+        return;
+      }
+      const days = Math.floor(difference / 86400000);
+      const hours = Math.floor((difference % 86400000) / 3600000);
+      const minutes = Math.floor((difference % 3600000) / 60000);
+      const seconds = Math.floor((difference % 60000) / 1000);
+      timer.textContent = `${days} Days ${hours} Hours ${minutes} Minutes ${seconds} Seconds`;
+    }
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    function openGift() {
+      document.getElementById('secret').style.display = 'block';
+      celebrate();
+    }
+
+    function cakeWish() {
+      document.getElementById('wish').textContent = '✨ May all your wishes come true, Brindha! 💙';
+      celebrate();
+    }
+
+    function createButterfly() {
+      const butterfly = document.createElement('div');
+      butterfly.className = 'butterfly';
+      butterfly.textContent = '🦋';
+      butterfly.style.left = Math.random() * 100 + 'vw';
+      butterfly.style.animationDuration = (6 + Math.random() * 6) + 's';
+      document.body.appendChild(butterfly);
+      setTimeout(() => butterfly.remove(), 12000);
+    }
+    setInterval(createButterfly, 1800);
+
+    const canvas = document.getElementById('fireworks');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animationRunning = false;
+
+    function resize() {
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = canvas.clientWidth * ratio;
+      canvas.height = 250 * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      ctx.fillStyle = '#102f50';
+      ctx.fillRect(0, 0, canvas.clientWidth, 250);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    function burst(x, y) {
+      for (let i = 0; i < 55; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 4 + 1;
+        particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: 65 });
+      }
+    }
+
+    function draw() {
+      ctx.fillStyle = 'rgba(16,47,80,.2)';
+      ctx.fillRect(0, 0, canvas.clientWidth, 250);
+      particles = particles.filter(p => p.life > 0);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.03;
+        p.life--;
+        ctx.fillStyle = '#bde7ff';
+        ctx.fillRect(p.x, p.y, 3, 3);
+      });
+      if (particles.length) requestAnimationFrame(draw);
+      else animationRunning = false;
+    }
+
+    function celebrate() {
+      for (let i = 0; i < 3; i++) {
+        setTimeout(() => {
+          burst(Math.random() * canvas.clientWidth, Math.random() * canvas.clientHeight * 0.6 + 20);
+          if (!animationRunning) {
+            animationRunning = true;
+            requestAnimationFrame(draw);
+          }
+        }, i * 300);
+      }
+    }
+  </script>
+</body>
+</html>
